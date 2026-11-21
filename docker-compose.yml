@@ -7,7 +7,11 @@ services:
     build: ./agent-hub
     restart: unless-stopped
     healthcheck:
-      test: ["CMD", "curl", "-fsS", "http://localhost:8080/"]
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/', timeout=2).close()"
       interval: 20s
       timeout: 3s
       retries: 3
@@ -22,4 +26,4 @@ services:
     extra_hosts:
       - "host.docker.internal:host-gateway"
     ports:
-      - "${HUB_PORT:-8181}:8080"
+      - "${HUB_BIND_ADDRESS:-127.0.0.1}:${HUB_PORT:-8181}:8080"

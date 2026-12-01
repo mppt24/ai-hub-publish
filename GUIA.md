@@ -1,5 +1,7 @@
 # Guia de AI Hub Publish
 
+[Arquivo visual com legendas](docs/arquivo-visual.md)
+
 **Estado:** Em avaliação.
 
 API de chat com verificação Docker confirmada.
